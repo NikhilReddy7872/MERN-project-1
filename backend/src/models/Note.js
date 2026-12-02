@@ -1,5 +1,4 @@
-import { text } from "express";
-import mongoose, { connect } from "mongoose";
+import mongoose from "mongoose";
 const noteSchema = new mongoose.Schema(
   {
     title: {
