@@ -22,7 +22,7 @@ export async function getNoteById(req, res) {
     res.status(200).json(givenNote);
   } catch (error) {
     console.log("error in getNoteById method", error);
-    res.status(500).json("Failed to fetch the note");
+    res.status(400).json("Failed to fetch the note");
   }
 }
 
@@ -58,7 +58,7 @@ export async function updateNote(req, res) {
     res.json(updatedNote);
   } catch (error) {
     console.log("error in updateNote method", error);
-    res.status(500).json("Failed to update the note");
+    res.status(400).json("Failed to update the note");
   }
 }
 
