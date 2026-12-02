@@ -1,4 +1,4 @@
-import express, from "express";
+import express from "express";
 // we can also use const express=require(express) for commonjs
 import nodeRoutes from "./routes/nodeRoutes.js";
 import { ConnectDB } from "./config/db.js";
