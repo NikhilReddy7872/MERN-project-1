@@ -1,4 +1,5 @@
 import Note from "../models/Note.js";
+import mongoose from "mongoose";
 
 export async function getAllNotes(req, res) {
   //get the data
@@ -14,7 +15,10 @@ export async function getAllNotes(req, res) {
 export async function getNoteById(req, res) {
   //get the given note data
   try {
-    const givenNote = await Note.findById(req.params.id);
+    const noteId = req.params.id;
+    if (!mongoose.isValidObjectId(noteId))
+      res.status(400).json({ message: "Wrong ID" });
+    const givenNote = await Note.findById(noteId);
     if (!givenNote)
       return res
         .status(404)
@@ -22,7 +26,7 @@ export async function getNoteById(req, res) {
     res.status(200).json(givenNote);
   } catch (error) {
     console.log("error in getNoteById method", error);
-    res.status(400).json("Failed to fetch the note");
+    res.status(500).json("Failed to fetch the note");
   }
 }
 
@@ -42,13 +46,16 @@ export async function createNote(req, res) {
 export async function updateNote(req, res) {
   //code for updating a note
   try {
+    const noteId = req.params.id;
     const { title, content } = req.body;
+    if (!mongoose.isValidObjectId(noteId))
+      res.status(400).json({ message: "Wrong ID" });
     const updatedNote = await Note.findByIdAndUpdate(
-      req.params.id,
+      noteId,
       { title, content },
-      { 
+      {
         new: true,
-        runValidators: true
+        runValidators: true,
       },
     );
     if (!updatedNote)
@@ -65,7 +72,10 @@ export async function updateNote(req, res) {
 export async function deleteNote(req, res) {
   //code for note removal
   try {
-    const deletedNote = await Note.findByIdAndDelete(req.params.id);
+    const noteId = req.params.id;
+    if (!mongoose.isValidObjectId(noteId))
+      res.status(400).json({ message: "Wrong ID" });
+    const deletedNote = await Note.findByIdAndDelete(noteId);
     if (!deletedNote)
       return res
         .status(404)
