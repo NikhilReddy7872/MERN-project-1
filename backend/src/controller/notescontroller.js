@@ -17,7 +17,7 @@ export async function getNoteById(req, res) {
   try {
     const noteId = req.params.id;
     if (!mongoose.isValidObjectId(noteId))
-      res.status(400).json({ message: "Wrong ID" });
+      return res.status(400).json({ message: "Wrong ID" });
     const givenNote = await Note.findById(noteId);
     if (!givenNote)
       return res
@@ -49,7 +49,7 @@ export async function updateNote(req, res) {
     const noteId = req.params.id;
     const { title, content } = req.body;
     if (!mongoose.isValidObjectId(noteId))
-      res.status(400).json({ message: "Wrong ID" });
+      return res.status(400).json({ message: "Wrong ID" });
     const updatedNote = await Note.findByIdAndUpdate(
       noteId,
       { title, content },
@@ -65,7 +65,7 @@ export async function updateNote(req, res) {
     res.json(updatedNote);
   } catch (error) {
     console.log("error in updateNote method", error);
-    res.status(400).json("Failed to update the note");
+    res.status(500).json("Failed to update the note");
   }
 }
 
@@ -74,7 +74,7 @@ export async function deleteNote(req, res) {
   try {
     const noteId = req.params.id;
     if (!mongoose.isValidObjectId(noteId))
-      res.status(400).json({ message: "Wrong ID" });
+      return res.status(400).json({ message: "Wrong ID" });
     const deletedNote = await Note.findByIdAndDelete(noteId);
     if (!deletedNote)
       return res
