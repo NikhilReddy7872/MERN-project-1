@@ -46,7 +46,10 @@ export async function updateNote(req, res) {
     const updatedNote = await Note.findByIdAndUpdate(
       req.params.id,
       { title, content },
-      { new: true },
+      { 
+        new: true,
+        runValidators: true
+      },
     );
     if (!updatedNote)
       return res
