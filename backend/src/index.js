@@ -1,9 +1,10 @@
-import express, { request } from "express";
+import express, from "express";
+// we can also use const express=require(express) for commonjs
 import nodeRoutes from "./routes/nodeRoutes.js";
 import { ConnectDB } from "./config/db.js";
 import dotenv from "dotenv";
 import rateLimiter from "./middleware/ratelimiter.js";
-// we can also use const express=require(express) for commonjs
+
 dotenv.config({ quiet: true });
 const PORT = process.env.PORT || 5001;
 const app = express();
